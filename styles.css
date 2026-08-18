@@ -196,21 +196,38 @@ main {
   transition: opacity 1s ease;
 }
 
-/* Stone wall + scattered ithildin star-glyphs, kept off the doorway
-   itself so it never shows through the door and can glow independently. */
+/* Stone wall backdrop, kept off the doorway itself so it never shows
+   through the door. */
 .doorframe::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
-  color: var(--rune-dim);
   background:
     radial-gradient(ellipse at 50% 30%, transparent 0%, transparent 45%, #05070a 92%),
-    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJyB2aWV3Qm94PScwIDAgMTgwIDE4MCc+CiAgPGcgc3Ryb2tlPSdjdXJyZW50Q29sb3InIGZpbGw9J25vbmUnIHN0cm9rZS13aWR0aD0nMS4zJyBzdHJva2UtbGluZWNhcD0ncm91bmQnPgogICAgPHBhdGggZD0nTTI0LDE4IEwyNCwzMCBNMTgsMjQgTDMwLDI0IE0yMCwyMCBMMjgsMjggTTIwLDI4IEwyOCwyMCcgb3BhY2l0eT0nMC41NScvPgogICAgPHBhdGggZD0nTTEzOCwzNCBMMTM4LDQyIE0xMzQsMzggTDE0MiwzOCcgb3BhY2l0eT0nMC4zJy8+CiAgICA8cGF0aCBkPSdNNzAsNjQgTDcwLDcyIE02Niw2OCBMNzQsNjgnIG9wYWNpdHk9JzAuMjgnLz4KICAgIDxwYXRoIGQ9J00xMTAsOTYgTDExMCwxMDggTTEwNCwxMDIgTDExNiwxMDIgTTEwNiw5OCBMMTE0LDEwNiBNMTA2LDEwNiBMMTE0LDk4JyBvcGFjaXR5PScwLjUnLz4KICAgIDxwYXRoIGQ9J00zMCwxMTAgTDMwLDExOCBNMjYsMTE0IEwzNCwxMTQnIG9wYWNpdHk9JzAuMzInLz4KICAgIDxwYXRoIGQ9J00xNTgsMTMwIEwxNTgsMTQyIE0xNTIsMTM2IEwxNjQsMTM2IE0xNTQsMTMyIEwxNjIsMTQwIE0xNTQsMTQwIEwxNjIsMTMyJyBvcGFjaXR5PScwLjQ1Jy8+CiAgICA8cGF0aCBkPSdNODgsMTUwIEw4OCwxNTggTTg0LDE1NCBMOTIsMTU0JyBvcGFjaXR5PScwLjMnLz4KICAgIDxwYXRoIGQ9J004LDE1MCBMOCwxNTggTTQsMTU0IEwxMiwxNTQnIG9wYWNpdHk9JzAuMjUnLz4KICA8L2c+Cjwvc3ZnPgo=") repeat,
     linear-gradient(160deg, var(--stone-mid) 0%, var(--stone-dark) 55%, #101215 100%);
-  background-size: cover, 180px 180px, cover;
-  transition: color 1s ease, filter 1s ease;
+  background-size: cover, cover;
+}
+
+/* Scattered ithildin star-glyphs on the wall. Masked (like the door
+   emblem) rather than drawn via currentColor-in-background-image, which
+   does not reliably repaint across browsers when the color changes. */
+.doorframe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--rune-dim);
+  -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJyB2aWV3Qm94PScwIDAgMTgwIDE4MCc+CiAgPGcgc3Ryb2tlPSdjdXJyZW50Q29sb3InIGZpbGw9J25vbmUnIHN0cm9rZS13aWR0aD0nMS4zJyBzdHJva2UtbGluZWNhcD0ncm91bmQnPgogICAgPHBhdGggZD0nTTI0LDE4IEwyNCwzMCBNMTgsMjQgTDMwLDI0IE0yMCwyMCBMMjgsMjggTTIwLDI4IEwyOCwyMCcgb3BhY2l0eT0nMC41NScvPgogICAgPHBhdGggZD0nTTEzOCwzNCBMMTM4LDQyIE0xMzQsMzggTDE0MiwzOCcgb3BhY2l0eT0nMC4zJy8+CiAgICA8cGF0aCBkPSdNNzAsNjQgTDcwLDcyIE02Niw2OCBMNzQsNjgnIG9wYWNpdHk9JzAuMjgnLz4KICAgIDxwYXRoIGQ9J00xMTAsOTYgTDExMCwxMDggTTEwNCwxMDIgTDExNiwxMDIgTTEwNiw5OCBMMTE0LDEwNiBNMTA2LDEwNiBMMTE0LDk4JyBvcGFjaXR5PScwLjUnLz4KICAgIDxwYXRoIGQ9J00zMCwxMTAgTDMwLDExOCBNMjYsMTE0IEwzNCwxMTQnIG9wYWNpdHk9JzAuMzInLz4KICAgIDxwYXRoIGQ9J00xNTgsMTMwIEwxNTgsMTQyIE0xNTIsMTM2IEwxNjQsMTM2IE0xNTQsMTMyIEwxNjIsMTQwIE0xNTQsMTQwIEwxNjIsMTMyJyBvcGFjaXR5PScwLjQ1Jy8+CiAgICA8cGF0aCBkPSdNODgsMTUwIEw4OCwxNTggTTg0LDE1NCBMOTIsMTU0JyBvcGFjaXR5PScwLjMnLz4KICAgIDxwYXRoIGQ9J004LDE1MCBMOCwxNTggTTQsMTU0IEwxMiwxNTQnIG9wYWNpdHk9JzAuMjUnLz4KICA8L2c+Cjwvc3ZnPgo=");
+  mask-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTgwJyB2aWV3Qm94PScwIDAgMTgwIDE4MCc+CiAgPGcgc3Ryb2tlPSdjdXJyZW50Q29sb3InIGZpbGw9J25vbmUnIHN0cm9rZS13aWR0aD0nMS4zJyBzdHJva2UtbGluZWNhcD0ncm91bmQnPgogICAgPHBhdGggZD0nTTI0LDE4IEwyNCwzMCBNMTgsMjQgTDMwLDI0IE0yMCwyMCBMMjgsMjggTTIwLDI4IEwyOCwyMCcgb3BhY2l0eT0nMC41NScvPgogICAgPHBhdGggZD0nTTEzOCwzNCBMMTM4LDQyIE0xMzQsMzggTDE0MiwzOCcgb3BhY2l0eT0nMC4zJy8+CiAgICA8cGF0aCBkPSdNNzAsNjQgTDcwLDcyIE02Niw2OCBMNzQsNjgnIG9wYWNpdHk9JzAuMjgnLz4KICAgIDxwYXRoIGQ9J00xMTAsOTYgTDExMCwxMDggTTEwNCwxMDIgTDExNiwxMDIgTTEwNiw5OCBMMTE0LDEwNiBNMTA2LDEwNiBMMTE0LDk4JyBvcGFjaXR5PScwLjUnLz4KICAgIDxwYXRoIGQ9J00zMCwxMTAgTDMwLDExOCBNMjYsMTE0IEwzNCwxMTQnIG9wYWNpdHk9JzAuMzInLz4KICAgIDxwYXRoIGQ9J00xNTgsMTMwIEwxNTgsMTQyIE0xNTIsMTM2IEwxNjQsMTM2IE0xNTQsMTMyIEwxNjIsMTQwIE0xNTQsMTQwIEwxNjIsMTMyJyBvcGFjaXR5PScwLjQ1Jy8+CiAgICA8cGF0aCBkPSdNODgsMTUwIEw4OCwxNTggTTg0LDE1NCBMOTIsMTU0JyBvcGFjaXR5PScwLjMnLz4KICAgIDxwYXRoIGQ9J004LDE1MCBMOCwxNTggTTQsMTU0IEwxMiwxNTQnIG9wYWNpdHk9JzAuMjUnLz4KICA8L2c+Cjwvc3ZnPgo=");
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-size: 180px 180px;
+  mask-size: 180px 180px;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
   filter: drop-shadow(0 0 0 transparent);
+  transition: background-color 1s ease, filter 1s ease;
 }
 
 /* Locks the doors to their artwork's true 2:3 ratio instead of stretching
@@ -365,8 +382,8 @@ main {
 
 /* Glow state: mellon recognized */
 
-.doorframe.glowing::before {
-  color: var(--rune-glow);
+.doorframe.glowing::after {
+  background-color: var(--rune-glow);
   filter:
     drop-shadow(0 0 3px var(--rune-glow))
     drop-shadow(0 0 10px var(--rune-glow-strong));
