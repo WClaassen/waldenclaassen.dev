@@ -22,7 +22,6 @@
   }
 
   function finishClose() {
-    doorframe.classList.add("hidden");
     doorframe.setAttribute("aria-hidden", "true");
     doorframe.setAttribute("inert", "");
     var heading = site.querySelector("h1");
@@ -40,6 +39,10 @@
 
     var startOpening = function () {
       doorframe.classList.add(withGlow ? "opening" : "opening-plain");
+      // Fade the whole overlay out in step with the swing, instead of
+      // waiting for it to finish, so the site appears through the doors
+      // as they open rather than in a separate reveal afterward.
+      doorframe.classList.add("hidden");
       unlockSite();
 
       var leftLeaf = doorframe.querySelector(".door-leaf.left");
