@@ -1,13 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Walden Claassen's Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walden Claassen</title>
+  <meta name="description" content="Walden Claassen's personal site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <h1>Walden Claassen</h1>
-    <p>This is the homepage.</p>
-    <p>It is currently the best you have ever seen, assuming you have never seen one before.</p>
-    <p>It will be updated to an even higher form when it will let me get near it.</p>
+<body class="doors-locked">
+
+  <!-- ============================================================
+       Doors of Durin gate
+       ============================================================ -->
+  <div id="doorframe" class="doorframe">
+    <div class="doorway">
+      <div class="door-leaf left">
+        <div class="door-emblem" aria-hidden="true"></div>
+      </div>
+
+      <div class="door-leaf right">
+        <div class="door-emblem" aria-hidden="true"></div>
+      </div>
+
+      <div class="greeting-ledge">
+        <p class="prompt">Speak friend&hellip;</p>
+        <form id="greeting-form" autocomplete="off">
+          <label for="greeting" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Your greeting</label>
+          <input type="text" id="greeting" name="greeting" placeholder="and enter&hellip;" autofocus>
+          <button type="submit">Enter</button>
+        </form>
+        <button type="button" id="skip-doors" class="skip-link">Enter without a word</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       The site itself
+       ============================================================ -->
+  <div id="site" aria-hidden="true" inert>
+    <header class="site-header">
+      <h1>Walden <span>Claassen</span></h1>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="section">
+        <h2>About</h2>
+        <p>
+          This is the homepage. It is currently the best you have ever seen,
+          assuming you have never seen one before. The doors you just walked
+          through will eventually lead to something a little more substantial
+          than this paragraph &mdash; a real introduction, written by the
+          person who lives behind them.
+        </p>
+        <p class="placeholder-note">Placeholder &mdash; bio goes here.</p>
+      </section>
+
+      <section id="projects" class="section">
+        <h2>Projects</h2>
+        <p class="placeholder-note">Placeholder &mdash; real projects will replace these cards.</p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Project One</h3>
+            <p>A short description of something worth showing off will live here.</p>
+          </div>
+          <div class="card">
+            <h3>Project Two</h3>
+            <p>A short description of something worth showing off will live here.</p>
+          </div>
+          <div class="card">
+            <h3>Project Three</h3>
+            <p>A short description of something worth showing off will live here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2>Contact</h2>
+        <p class="placeholder-note">Placeholder &mdash; real links go here.</p>
+        <div class="contact-links">
+          <a href="mailto:hello@waldenclaassen.dev">Email</a>
+          <a href="https://github.com/WClaassen" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Walden Claassen. Ennyn Durin Aran Moria &mdash; pedo mellon a minno.</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
